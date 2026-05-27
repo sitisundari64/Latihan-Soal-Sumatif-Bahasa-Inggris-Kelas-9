@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Latihan Sumatif Bahasa Inggris Kelas 9 SMP</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #f0f4f8;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2563a8 100%);
+      color: white;
+      padding: 2rem 2.5rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(26,58,92,0.25);
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      font-size: 14px;
+      opacity: 0.88;
+      margin-bottom: 16px;
+    }
+    .header .meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header .meta span {
+      font-size: 12px;
+      background: rgba(255,255,255,0.18);
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* TABS */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1.5px solid #2563a8;
+      background: white;
+      color: #1a3a5c;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .tab-btn:hover { background: #dde8f8; }
+    .tab-btn.active {
+      background: #1a3a5c;
+      color: white;
+      border-color: #1a3a5c;
+    }
+
+    /* SECTIONS */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* SECTION TITLE */
+    .section-title {
+      background: linear-gradient(90deg, #1a3a5c, #2563a8);
+      color: white;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .badge {
+      background: rgba(255,255,255,0.22);
+      padding: 3px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* CARDS */
+    .soal-card {
+      background: #ffffff;
+      border: 1px solid #d1dded;
+      border-radius: 12px;
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .soal-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #2563a8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    /* STIMULUS */
+    .stimulus {
+      background: #eef4ff;
+      border-left: 4px solid #2563a8;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      color: #1a3a5c;
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+    .stimulus strong { font-weight: 700; }
+    .stimulus em { font-style: italic; }
+
+    .soal-text {
+      font-size: 14px;
+      color: #1a1a2e;
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    /* OPTIONS */
+    .options { display: flex; flex-direction: column; gap: 6px; }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #333;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+      line-height: 1.5;
+    }
+    .option:hover { background: #eef4ff; border-color: #b8cfe8; }
+    .option-key { font-weight: 700; min-width: 22px; color: #1a3a5c; flex-shrink: 0; }
+
+    /* KEY BOX */
+    .kunci-box {
+      background: #e6f5ec;
+      border: 1px solid #4caf50;
+      border-radius: 8px;
+      padding: 9px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #1b5e20;
+      display: none;
+      line-height: 1.6;
+    }
+    .kunci-box.visible { display: block; }
+    .kunci-box strong { font-weight: 700; }
+
+    .show-key-btn {
+      margin-top: 10px;
+      padding: 6px 16px;
+      font-size: 12px;
+      background: white;
+      border: 1.5px solid #2563a8;
+      color: #2563a8;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .show-key-btn:hover { background: #dde8f8; }
+
+    /* PG KOMPLEKS */
+    .pg-komplek-note {
+      background: #fffbf0;
+      border: 1.5px solid #f0c040;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #4a3500;
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .checkboxes { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .cb-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #333;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      line-height: 1.5;
+    }
+    .cb-option.correct {
+      background: #e6f5ec;
+      border-color: #4caf50;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+    .cb-option.wrong { color: #888; text-decoration: line-through; }
+
+    /* ESSAY */
+    .essay-box {
+      background: #fffbf0;
+      border: 1.5px solid #f0c040;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #4a3500;
+      line-height: 1.8;
+    }
+    .essay-box strong { color: #2e1a00; font-weight: 700; }
+
+    /* KISI TABLE */
+    .kisi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .kisi-table th {
+      background: #1a3a5c;
+      color: white;
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .kisi-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #dde8f8;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .kisi-table tr:nth-child(even) td { background: #f2f7ff; }
+    .level {
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .l1 { background: #e6f5ec; color: #1b5e20; }
+    .l2 { background: #fff3e0; color: #7a3f00; }
+    .l3 { background: #fce4ec; color: #7b1225; }
+
+    /* SCORE */
+    .score-area {
+      background: #eef4ff;
+      border: 1.5px solid #b8cfe8;
+      border-radius: 12px;
+      padding: 1.2rem 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .score-area h3 { font-size: 14px; font-weight: 700; color: #1a3a5c; margin-bottom: 12px; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .score-card {
+      background: white;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: center;
+      border: 1px solid #c3d5f0;
+    }
+    .score-card .label { font-size: 11px; color: #555; margin-bottom: 6px; }
+    .score-card .val { font-size: 24px; font-weight: 700; color: #1a3a5c; }
+    .score-card.total { background: #1a3a5c; border-color: #1a3a5c; }
+    .score-card.total .label { color: #aac4e8; }
+    .score-card.total .val { color: white; }
+
+    /* TWO COL */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+      .header { padding: 1.5rem 1rem; }
+    }
+
+    .mini-section-title {
+      background: linear-gradient(90deg, #1a3a5c, #2563a8);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .kunci-mini-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .kunci-mini-table th { background: #eef4ff; color: #1a3a5c; padding: 6px 10px; text-align: center; border-bottom: 2px solid #b8cfe8; }
+    .kunci-mini-table td { padding: 5px 10px; border-bottom: 1px solid #dde8f8; text-align: center; }
+    .kunci-mini-table tr:nth-child(even) td { background: #f5f9ff; }
+    .kunci-mini-table .ans { font-weight: 700; color: #1a3a5c; font-size: 14px; }
+    .kunci-mini-table .topic { text-align: left; font-size: 12px; color: #555; }
+
+    .topic-header {
+      background: #eef4ff;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a3a5c;
+      margin-bottom: 8px;
+      margin-top: 4px;
+      border-left: 4px solid #2563a8;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #d1dded;
+    }
+
+    .total-banner {
+      background: #1a3a5c;
+      color: white;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    @media print {
+      body { background: white; }
+      .nav-tabs { display: none; }
+      .section { display: block !important; }
+      .page-wrapper { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>LATIHAN SUMATIF BAHASA INGGRIS</h1>
+    <div class="subtitle">SMP Kelas IX &bull; Kurikulum Merdeka</div>
+    <div class="meta">
+      <span>Jumlah Soal: 40</span>
+      <span>PG: 25 &nbsp;|&nbsp; PG Kompleks: 10 &nbsp;|&nbsp; Esai: 5</span>
+      <span>Alokasi Waktu: 120 menit</span>
+      <span>Total Skor: 100</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('kisi', this)">📋 Kisi-Kisi</button>
+    <button class="tab-btn" onclick="showTab('pg', this)">📝 PG (25 Soal)</button>
+    <button class="tab-btn" onclick="showTab('pgk', this)">📝 PG Kompleks (10)</button>
+    <button class="tab-btn" onclick="showTab('esai', this)">✍️ Esai (5 Soal)</button>
+    <button class="tab-btn" onclick="showTab('kunci', this)">🔑 Kunci Jawaban</button>
+  </div>
+
+  <!-- ============================== KISI-KISI ============================== -->
+  <div id="sec-kisi" class="section active">
+    <div class="section-title">📋 Kisi-Kisi Soal Latihan Sumatif Bahasa Inggris Kelas 9 SMP</div>
+    <div style="overflow-x:auto">
+      <table class="kisi-table">
+        <thead>
+          <tr>
+            <th style="width:36px">No</th>
+            <th>Kompetensi Dasar / Materi</th>
+            <th>Indikator Soal</th>
+            <th style="width:72px">Bentuk</th>
+            <th style="width:60px">No Soal</th>
+            <th style="width:58px">Level</th>
+            <th style="width:44px">Skor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Advertisement / Iklan (Functional Text)</td><td>Mengidentifikasi informasi tersurat dalam teks iklan</td><td>PG</td><td>1, 2</td><td><span class="level l1">L1</span></td><td>2</td></tr>
+          <tr><td>2</td><td>Announcement / Pengumuman</td><td>Menemukan tujuan dan isi pengumuman</td><td>PG</td><td>3, 4</td><td><span class="level l1">L1</span></td><td>2</td></tr>
+          <tr><td>3</td><td>Narrative Text</td><td>Menentukan moral value &amp; unsur cerita</td><td>PG</td><td>5, 6, 7</td><td><span class="level l2">L2</span></td><td>3</td></tr>
+          <tr><td>4</td><td>Report Text</td><td>Menganalisis struktur &amp; informasi faktual</td><td>PG</td><td>8, 9</td><td><span class="level l2">L2</span></td><td>2</td></tr>
+          <tr><td>5</td><td>Procedure Text</td><td>Mengidentifikasi langkah dan tujuan</td><td>PG</td><td>10, 11</td><td><span class="level l1">L1</span></td><td>2</td></tr>
+          <tr><td>6</td><td>Conditional Sentence (Type 1 &amp; 2)</td><td>Melengkapi kalimat conditional yang tepat</td><td>PG</td><td>12, 13, 14</td><td><span class="level l2">L2</span></td><td>3</td></tr>
+          <tr><td>7</td><td>Passive Voice</td><td>Mengubah kalimat aktif ke pasif &amp; sebaliknya</td><td>PG</td><td>15, 16</td><td><span class="level l2">L2</span></td><td>2</td></tr>
+          <tr><td>8</td><td>Reported Speech</td><td>Mengidentifikasi kalimat reported speech yang benar</td><td>PG</td><td>17, 18</td><td><span class="level l2">L2</span></td><td>2</td></tr>
+          <tr><td>9</td><td>Expressing Hope &amp; Wish</td><td>Menggunakan ekspresi harapan dengan tepat</td><td>PG</td><td>19, 20</td><td><span class="level l1">L1</span></td><td>2</td></tr>
+          <tr><td>10</td><td>Vocabulary in Context</td><td>Menentukan makna kata dalam konteks teks</td><td>PG</td><td>21, 22, 23</td><td><span class="level l2">L2</span></td><td>3</td></tr>
+          <tr><td>11</td><td>Discussion Text</td><td>Menganalisis argumen pro &amp; kontra</td><td>PG</td><td>24, 25</td><td><span class="level l3">L3</span></td><td>2</td></tr>
+          <tr><td>12</td><td>Narrative Text (Kompleks)</td><td>Mengevaluasi karakter &amp; alur cerita</td><td>PGK</td><td>1, 2</td><td><span class="level l3">L3</span></td><td>4</td></tr>
+          <tr><td>13</td><td>Advertisement (Kompleks)</td><td>Menganalisis klaim dalam iklan</td><td>PGK</td><td>3, 4</td><td><span class="level l3">L3</span></td><td>4</td></tr>
+          <tr><td>14</td><td>Grammar – Conditional &amp; Passive (Kompleks)</td><td>Mengidentifikasi lebih dari satu pernyataan benar</td><td>PGK</td><td>5, 6, 7</td><td><span class="level l3">L3</span></td><td>6</td></tr>
+          <tr><td>15</td><td>Report &amp; Discussion Text (Kompleks)</td><td>Mengevaluasi pernyataan berdasarkan teks</td><td>PGK</td><td>8, 9, 10</td><td><span class="level l3">L3</span></td><td>6</td></tr>
+          <tr><td>16</td><td>Writing – Analytical Exposition</td><td>Menulis teks eksposisi analitis sederhana</td><td>Esai</td><td>1</td><td><span class="level l3">L3</span></td><td>15</td></tr>
+          <tr><td>17</td><td>Writing – Narrative Text</td><td>Menulis cerita naratif dengan struktur lengkap</td><td>Esai</td><td>2</td><td><span class="level l3">L3</span></td><td>15</td></tr>
+          <tr><td>18</td><td>Grammar – Passive &amp; Reported Speech</td><td>Mengubah dan menjelaskan kalimat gramatikal</td><td>Esai</td><td>3</td><td><span class="level l2">L2</span></td><td>10</td></tr>
+          <tr><td>19</td><td>Reading – Procedure / Report</td><td>Menjawab pertanyaan berdasarkan teks bacaan</td><td>Esai</td><td>4</td><td><span class="level l2">L2</span></td><td>10</td></tr>
+          <tr><td>20</td><td>Speaking Simulation – Expressing Opinion</td><td>Menulis dialog ekspresi pendapat secara tertulis</td><td>Esai</td><td>5</td><td><span class="level l3">L3</span></td><td>10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:1rem; font-size:13px; color:#444; background:#f2f7ff; padding:12px 16px; border-radius:10px; line-height:2;">
+      <strong>Keterangan Level Kognitif:</strong><br>
+      <span class="level l1">L1</span>&nbsp; Mengingat &amp; Memahami &nbsp;&nbsp;
+      <span class="level l2">L2</span>&nbsp; Menerapkan &amp; Menganalisis &nbsp;&nbsp;
+      <span class="level l3">L3</span>&nbsp; Mengevaluasi &amp; Mencipta<br>
+      <strong>Pedoman Penilaian:</strong> PG (25×1=25 poin) + PG Kompleks (10×2=20 poin) + Esai (60 poin) = <strong>100 poin</strong>
+    </div>
+  </div>
+
+  <!-- ============================== PILIHAN GANDA ============================== -->
+  <div id="sec-pg" class="section">
+    <div class="section-title">📝 Pilihan Ganda <span class="badge">25 Soal — @1 poin</span></div>
+
+    <!-- SOAL 1-2 -->
+    <div class="topic-header">📌 Teks untuk soal 1–2: Perhatikan iklan berikut!</div>
+    <div class="soal-card">
+      <div class="stimulus">
+        🖼️ [GAMBAR IKLAN]<br><br>
+        <strong>GRAND OPENING!</strong><br>
+        "ENGLISH SMART" Course Center<br>
+        📍 Jl. Merdeka No. 12, Bandung<br>
+        ✅ Speaking | Listening | TOEFL Prep<br>
+        🎁 <em>FREE registration for the first 50 students!</em><br>
+        📞 Call: 0812-3456-7890 | Open: Mon–Sat, 8 AM – 6 PM
+      </div>
+      <div class="soal-num">Soal 1</div>
+      <div class="soal-text">What is being advertised in the text above?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> A school of foreign language</div>
+        <div class="option"><span class="option-key">B.</span> An English course center</div>
+        <div class="option"><span class="option-key">C.</span> A bookstore for English books</div>
+        <div class="option"><span class="option-key">D.</span> A public English seminar</div>
+      </div>
+      <div class="kunci-box" id="k1">✅ <strong>Jawaban: B.</strong> An English course center — teks iklan mempromosikan pembukaan kursus Bahasa Inggris "English Smart".</div>
+      <button class="show-key-btn" onclick="toggle('k1',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 2</div>
+      <div class="soal-text">What special offer is available for early registrants?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> 50% discount on tuition</div>
+        <div class="option"><span class="option-key">B.</span> Free English textbook</div>
+        <div class="option"><span class="option-key">C.</span> Free registration fee</div>
+        <div class="option"><span class="option-key">D.</span> Free TOEFL certificate</div>
+      </div>
+      <div class="kunci-box" id="k2">✅ <strong>Jawaban: C.</strong> Free registration fee — iklan menyebutkan "FREE registration for the first 50 students".</div>
+      <button class="show-key-btn" onclick="toggle('k2',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 3-4 -->
+    <div class="topic-header">📌 Teks untuk soal 3–4: Baca pengumuman berikut!</div>
+    <div class="soal-card">
+      <div class="stimulus">
+        📢 <strong>SCHOOL ANNOUNCEMENT</strong><br><br>
+        To all Grade 9 students,<br>
+        The English Speech Contest will be held on <strong>Friday, 15 November 2024</strong> in the school hall.<br>
+        Registration is open until <strong>Wednesday, 13 November 2024</strong>.<br>
+        Please contact your English teacher for further information.<br><br>
+        — <em>School Committee</em>
+      </div>
+      <div class="soal-num">Soal 3</div>
+      <div class="soal-text">What is the purpose of the announcement?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> To invite teachers to a meeting</div>
+        <div class="option"><span class="option-key">B.</span> To inform students about an English contest</div>
+        <div class="option"><span class="option-key">C.</span> To remind students about homework</div>
+        <div class="option"><span class="option-key">D.</span> To announce a school holiday</div>
+      </div>
+      <div class="kunci-box" id="k3">✅ <strong>Jawaban: B.</strong> To inform students about an English contest — sesuai isi pengumuman.</div>
+      <button class="show-key-btn" onclick="toggle('k3',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 4</div>
+      <div class="soal-text">When is the deadline for registration?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Friday, 15 November 2024</div>
+        <div class="option"><span class="option-key">B.</span> Thursday, 14 November 2024</div>
+        <div class="option"><span class="option-key">C.</span> Wednesday, 13 November 2024</div>
+        <div class="option"><span class="option-key">D.</span> Monday, 11 November 2024</div>
+      </div>
+      <div class="kunci-box" id="k4">✅ <strong>Jawaban: C.</strong> Wednesday, 13 November 2024 — sesuai teks pengumuman.</div>
+      <button class="show-key-btn" onclick="toggle('k4',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 5-7 -->
+    <div class="topic-header">📌 Teks untuk soal 5–7: Baca teks naratif berikut!</div>
+    <div class="soal-card">
+      <div class="stimulus">
+        Once upon a time, there was a kind-hearted farmer named Budi who lived near a forest. One day, he found an injured golden eagle and nursed it back to health. When the eagle recovered, it flew away. Weeks later, when a fire broke out in the forest and moved toward the village, the eagle came back and woke Budi up by making loud noises. Thanks to the eagle's warning, Budi and all the villagers escaped safely. From that day on, Budi took care of the forest and protected all the animals in it.
+      </div>
+      <div class="soal-num">Soal 5</div>
+      <div class="soal-text">What is the moral value of the story?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Never go near the forest alone</div>
+        <div class="option"><span class="option-key">B.</span> Kindness will always be rewarded</div>
+        <div class="option"><span class="option-key">C.</span> Eagles are the most intelligent birds</div>
+        <div class="option"><span class="option-key">D.</span> Farmers must protect their animals</div>
+      </div>
+      <div class="kunci-box" id="k5">✅ <strong>Jawaban: B.</strong> Kindness will always be rewarded — kebaikan Budi merawat elang dibalas dengan keselamatan dirinya dan warga.</div>
+      <button class="show-key-btn" onclick="toggle('k5',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 6</div>
+      <div class="soal-text">How did the eagle help Budi in return?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> It brought food to Budi every day</div>
+        <div class="option"><span class="option-key">B.</span> It showed Budi the way out of the forest</div>
+        <div class="option"><span class="option-key">C.</span> It warned Budi about the forest fire</div>
+        <div class="option"><span class="option-key">D.</span> It helped Budi build a new house</div>
+      </div>
+      <div class="kunci-box" id="k6">✅ <strong>Jawaban: C.</strong> It warned Budi about the forest fire — elang membuat keributan untuk membangunkan Budi.</div>
+      <button class="show-key-btn" onclick="toggle('k6',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 7</div>
+      <div class="soal-text">What is the orientation (setting) of the story?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> A farmer who found an injured eagle near a forest</div>
+        <div class="option"><span class="option-key">B.</span> A fire broke out in the forest</div>
+        <div class="option"><span class="option-key">C.</span> Budi decided to protect the forest</div>
+        <div class="option"><span class="option-key">D.</span> The eagle flew back to the sky</div>
+      </div>
+      <div class="kunci-box" id="k7">✅ <strong>Jawaban: A.</strong> Orientation: pengenalan tokoh Budi (petani baik hati) yang tinggal dekat hutan dan menemukan elang terluka.</div>
+      <button class="show-key-btn" onclick="toggle('k7',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 8-9 -->
+    <div class="topic-header">📌 Teks untuk soal 8–9: Baca teks report berikut!</div>
+    <div class="soal-card">
+      <div class="stimulus">
+        Komodo dragons (Varanus komodoensis) are the world's largest living lizards. They are found on several islands in Indonesia, including Komodo, Rinca, and Flores. Adult Komodo dragons can grow up to 3 meters in length and weigh up to 70 kg. They are carnivores and hunt deer, pigs, and smaller reptiles. Their saliva contains many types of bacteria that can cause serious infection in their prey. Komodo dragons are listed as "Vulnerable" on the IUCN Red List due to habitat loss and human activity.
+      </div>
+      <div class="soal-num">Soal 8</div>
+      <div class="soal-text">What makes Komodo dragons dangerous to their prey?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Their large body size and speed</div>
+        <div class="option"><span class="option-key">B.</span> Their sharp claws and thick skin</div>
+        <div class="option"><span class="option-key">C.</span> Their saliva that contains harmful bacteria</div>
+        <div class="option"><span class="option-key">D.</span> Their ability to camouflage in the forest</div>
+      </div>
+      <div class="kunci-box" id="k8">✅ <strong>Jawaban: C.</strong> Their saliva contains many types of bacteria that can cause serious infection.</div>
+      <button class="show-key-btn" onclick="toggle('k8',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 9</div>
+      <div class="soal-text">Why are Komodo dragons on the IUCN Red List?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Because they are hunted for food</div>
+        <div class="option"><span class="option-key">B.</span> Because of habitat loss and human activity</div>
+        <div class="option"><span class="option-key">C.</span> Because they are too large to survive</div>
+        <div class="option"><span class="option-key">D.</span> Because their food source is running out</div>
+      </div>
+      <div class="kunci-box" id="k9">✅ <strong>Jawaban: B.</strong> Habitat loss and human activity — sesuai teks.</div>
+      <button class="show-key-btn" onclick="toggle('k9',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 10-11 -->
+    <div class="topic-header">📌 Teks untuk soal 10–11: Baca teks prosedur berikut!</div>
+    <div class="soal-card">
+      <div class="stimulus">
+        <strong>How to Make Jasmine Tea</strong><br>
+        <em>Materials:</em> 1 teabag of jasmine tea, 1 cup of hot water, sugar (optional), lemon (optional)<br><br>
+        <em>Steps:</em><br>
+        1. Boil water until it is hot.<br>
+        2. Pour the hot water into a cup.<br>
+        3. Put the jasmine teabag into the cup.<br>
+        4. Let it steep for 3–5 minutes.<br>
+        5. Remove the teabag and add sugar or lemon if desired.<br>
+        6. Stir well and serve.
+      </div>
+      <div class="soal-num">Soal 10</div>
+      <div class="soal-text">What should you do after putting the teabag into the cup?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Pour hot water into the cup</div>
+        <div class="option"><span class="option-key">B.</span> Add sugar and lemon immediately</div>
+        <div class="option"><span class="option-key">C.</span> Let it steep for 3–5 minutes</div>
+        <div class="option"><span class="option-key">D.</span> Stir the tea with a spoon</div>
+      </div>
+      <div class="kunci-box" id="k10">✅ <strong>Jawaban: C.</strong> Let it steep for 3–5 minutes — langkah ke-4 dalam prosedur.</div>
+      <button class="show-key-btn" onclick="toggle('k10',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 11</div>
+      <div class="soal-text">What is the purpose of the text above?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> To describe jasmine tea</div>
+        <div class="option"><span class="option-key">B.</span> To explain the history of jasmine tea</div>
+        <div class="option"><span class="option-key">C.</span> To persuade readers to drink jasmine tea</div>
+        <div class="option"><span class="option-key">D.</span> To give instructions on how to make jasmine tea</div>
+      </div>
+      <div class="kunci-box" id="k11">✅ <strong>Jawaban: D.</strong> Teks prosedur bertujuan memberikan petunjuk cara membuat sesuatu.</div>
+      <button class="show-key-btn" onclick="toggle('k11',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 12-14 -->
+    <div class="topic-header">📌 Soal 12–14: Grammar — Conditional Sentence</div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 12</div>
+      <div class="soal-text">"If it rains tomorrow, we ___ the outdoor event." Pilih kata yang tepat!</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> will cancel</div>
+        <div class="option"><span class="option-key">B.</span> would cancel</div>
+        <div class="option"><span class="option-key">C.</span> cancel</div>
+        <div class="option"><span class="option-key">D.</span> cancelled</div>
+      </div>
+      <div class="kunci-box" id="k12">✅ <strong>Jawaban: A.</strong> "will cancel" — Conditional Type 1: If + Simple Present, will + V1.</div>
+      <button class="show-key-btn" onclick="toggle('k12',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 13</div>
+      <div class="soal-text">"If I ___ a bird, I would fly to Lombok every weekend." Kata yang tepat adalah...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> am</div>
+        <div class="option"><span class="option-key">B.</span> were</div>
+        <div class="option"><span class="option-key">C.</span> was</div>
+        <div class="option"><span class="option-key">D.</span> will be</div>
+      </div>
+      <div class="kunci-box" id="k13">✅ <strong>Jawaban: B.</strong> "were" — Conditional Type 2 menggunakan "were" untuk semua subjek (termasuk I).</div>
+      <button class="show-key-btn" onclick="toggle('k13',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 14</div>
+      <div class="soal-text">Which sentence is a Conditional Type 2?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> If she studies hard, she will pass the exam.</div>
+        <div class="option"><span class="option-key">B.</span> If he had money, he would buy a new phone.</div>
+        <div class="option"><span class="option-key">C.</span> If they arrive early, they will get a seat.</div>
+        <div class="option"><span class="option-key">D.</span> If you call me, I will answer.</div>
+      </div>
+      <div class="kunci-box" id="k14">✅ <strong>Jawaban: B.</strong> Type 2: If + Simple Past, would + V1. "If he had money, he would buy..."</div>
+      <button class="show-key-btn" onclick="toggle('k14',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 15-16 -->
+    <div class="topic-header">📌 Soal 15–16: Passive Voice</div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 15</div>
+      <div class="soal-text">The passive form of "The students clean the classroom every day" is...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> The classroom was cleaned by the students every day.</div>
+        <div class="option"><span class="option-key">B.</span> The classroom is cleaned by the students every day.</div>
+        <div class="option"><span class="option-key">C.</span> The classroom has been cleaned by the students every day.</div>
+        <div class="option"><span class="option-key">D.</span> The classroom will be cleaned by the students every day.</div>
+      </div>
+      <div class="kunci-box" id="k15">✅ <strong>Jawaban: B.</strong> Simple Present Passive: is/are + V3. "The classroom is cleaned by the students every day."</div>
+      <button class="show-key-btn" onclick="toggle('k15',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 16</div>
+      <div class="soal-text">"This song was written by Iwan Fals." The active form is...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Iwan Fals writes this song.</div>
+        <div class="option"><span class="option-key">B.</span> Iwan Fals wrote this song.</div>
+        <div class="option"><span class="option-key">C.</span> Iwan Fals is writing this song.</div>
+        <div class="option"><span class="option-key">D.</span> Iwan Fals has written this song.</div>
+      </div>
+      <div class="kunci-box" id="k16">✅ <strong>Jawaban: B.</strong> "was written" = Simple Past Passive → Active: Iwan Fals wrote this song.</div>
+      <button class="show-key-btn" onclick="toggle('k16',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 17-18 -->
+    <div class="topic-header">📌 Soal 17–18: Reported Speech</div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 17</div>
+      <div class="soal-text">Rini said, "I am studying English now." The reported speech is...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Rini said that she studies English now.</div>
+        <div class="option"><span class="option-key">B.</span> Rini said that she was studying English then.</div>
+        <div class="option"><span class="option-key">C.</span> Rini said that she is studying English now.</div>
+        <div class="option"><span class="option-key">D.</span> Rini said that she studied English then.</div>
+      </div>
+      <div class="kunci-box" id="k17">✅ <strong>Jawaban: B.</strong> Present Continuous → Past Continuous: "was studying". "now" → "then".</div>
+      <button class="show-key-btn" onclick="toggle('k17',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 18</div>
+      <div class="soal-text">Mr. Dani told the students, "Don't be late tomorrow." The reported speech is...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Mr. Dani told the students not to be late the next day.</div>
+        <div class="option"><span class="option-key">B.</span> Mr. Dani told the students don't be late tomorrow.</div>
+        <div class="option"><span class="option-key">C.</span> Mr. Dani said that don't be late tomorrow.</div>
+        <div class="option"><span class="option-key">D.</span> Mr. Dani told students to not late the next day.</div>
+      </div>
+      <div class="kunci-box" id="k18">✅ <strong>Jawaban: A.</strong> Imperative reported speech: told + not to + V1. "tomorrow" → "the next day".</div>
+      <button class="show-key-btn" onclick="toggle('k18',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 19-20 -->
+    <div class="topic-header">📌 Soal 19–20: Expressing Hope and Wish</div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 19</div>
+      <div class="soal-text">The correct expression to express a wish that is unlikely to happen now is...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> I hope I will win the competition.</div>
+        <div class="option"><span class="option-key">B.</span> I wish I were taller than my brother.</div>
+        <div class="option"><span class="option-key">C.</span> I hope she comes to my party.</div>
+        <div class="option"><span class="option-key">D.</span> I hope the weather is nice tomorrow.</div>
+      </div>
+      <div class="kunci-box" id="k19">✅ <strong>Jawaban: B.</strong> "I wish I were..." — digunakan untuk harapan yang berlawanan dengan kenyataan saat ini.</div>
+      <button class="show-key-btn" onclick="toggle('k19',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 20</div>
+      <div class="soal-text">Dina wants to go to Japan but she doesn't have enough money. She says: "___ I had more money to visit Japan."</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> I hope</div>
+        <div class="option"><span class="option-key">B.</span> I wish</div>
+        <div class="option"><span class="option-key">C.</span> I want</div>
+        <div class="option"><span class="option-key">D.</span> I would</div>
+      </div>
+      <div class="kunci-box" id="k20">✅ <strong>Jawaban: B.</strong> "I wish" + past tense untuk mengungkapkan harapan tentang kondisi yang tidak nyata saat ini.</div>
+      <button class="show-key-btn" onclick="toggle('k20',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 21-23 -->
+    <div class="topic-header">📌 Soal 21–23: Vocabulary in Context</div>
+
+    <div class="soal-card">
+      <div class="stimulus">"The <u>significant</u> increase in plastic waste has alarmed environmental experts worldwide."</div>
+      <div class="soal-num">Soal 21</div>
+      <div class="soal-text">The word "significant" in the sentence above is closest in meaning to...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Small</div>
+        <div class="option"><span class="option-key">B.</span> Meaningful and notable</div>
+        <div class="option"><span class="option-key">C.</span> Sudden and unexpected</div>
+        <div class="option"><span class="option-key">D.</span> Gradual and slow</div>
+      </div>
+      <div class="kunci-box" id="k21">✅ <strong>Jawaban: B.</strong> "Significant" berarti penting, berarti, atau cukup besar — menggambarkan peningkatan yang nyata.</div>
+      <button class="show-key-btn" onclick="toggle('k21',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="stimulus">"Scientists are trying to <u>preserve</u> the rainforests of Kalimantan."</div>
+      <div class="soal-num">Soal 22</div>
+      <div class="soal-text">The synonym of "preserve" in the sentence is...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Destroy</div>
+        <div class="option"><span class="option-key">B.</span> Expand</div>
+        <div class="option"><span class="option-key">C.</span> Protect and conserve</div>
+        <div class="option"><span class="option-key">D.</span> Investigate</div>
+      </div>
+      <div class="kunci-box" id="k22">✅ <strong>Jawaban: C.</strong> "Preserve" = melindungi dan melestarikan.</div>
+      <button class="show-key-btn" onclick="toggle('k22',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="stimulus">"The athlete was <u>exhausted</u> after running 10 kilometers."</div>
+      <div class="soal-num">Soal 23</div>
+      <div class="soal-text">The antonym of "exhausted" is...</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Tired</div>
+        <div class="option"><span class="option-key">B.</span> Energetic</div>
+        <div class="option"><span class="option-key">C.</span> Weak</div>
+        <div class="option"><span class="option-key">D.</span> Slow</div>
+      </div>
+      <div class="kunci-box" id="k23">✅ <strong>Jawaban: B.</strong> Antonym "exhausted" (kelelahan) adalah "energetic" (bersemangat/berenergi).</div>
+      <button class="show-key-btn" onclick="toggle('k23',this)">Lihat Kunci</button>
+    </div>
+
+    <!-- SOAL 24-25 -->
+    <div class="topic-header">📌 Teks untuk soal 24–25: Baca teks diskusi berikut!</div>
+    <div class="soal-card">
+      <div class="stimulus">
+        <strong>Should Smartphones Be Allowed in School?</strong><br><br>
+        <em>Arguments for:</em> Smartphones can be useful educational tools. Students can access information quickly and use apps to learn new subjects. They can also communicate with parents in emergencies.<br><br>
+        <em>Arguments against:</em> Smartphones can distract students during lessons. Many students use them to play games or chat, which reduces their focus on studying. Additionally, social media can cause cyberbullying problems.
+      </div>
+      <div class="soal-num">Soal 24</div>
+      <div class="soal-text">According to the text, what is one argument AGAINST smartphones in school?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Smartphones help students access information quickly</div>
+        <div class="option"><span class="option-key">B.</span> Smartphones allow students to communicate with parents</div>
+        <div class="option"><span class="option-key">C.</span> Smartphones can distract students during lessons</div>
+        <div class="option"><span class="option-key">D.</span> Smartphones are useful educational tools</div>
+      </div>
+      <div class="kunci-box" id="k24">✅ <strong>Jawaban: C.</strong> "Smartphones can distract students during lessons" — argumen kontra dalam teks.</div>
+      <button class="show-key-btn" onclick="toggle('k24',this)">Lihat Kunci</button>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Soal 25</div>
+      <div class="soal-text">What type of text is the passage above?</div>
+      <div class="options">
+        <div class="option"><span class="option-key">A.</span> Narrative text</div>
+        <div class="option"><span class="option-key">B.</span> Procedure text</div>
+        <div class="option"><span class="option-key">C.</span> Discussion text</div>
+        <div class="option"><span class="option-key">D.</span> Report text</div>
+      </div>
+      <div class="kunci-box" id="k25">✅ <strong>Jawaban: C.</strong> Discussion text — menyajikan dua sisi argumen (pro dan kontra) tentang suatu isu.</div>
+      <button class="show-key-btn" onclick="toggle('k25',this)">Lihat Kunci</button>
+    </div>
+  </div>
+
+  <!-- ============================== PG KOMPLEKS ============================== -->
+  <div id="sec-pgk" class="section">
+    <div class="section-title">📝 Pilihan Ganda Kompleks <span class="badge">10 Soal — @2 poin</span></div>
+    <div class="pg-komplek-note">
+      ⚠️ <strong>Petunjuk:</strong> Pilihlah <strong>semua pernyataan yang BENAR</strong>. Setiap soal memiliki lebih dari satu jawaban benar. Skor penuh diberikan jika semua jawaban tepat. Jawaban yang benar ditandai ☑ (hijau).
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 1</div>
+      <div class="stimulus">Baca kembali teks Narrative tentang Budi dan elang emas (soal PG 5–7). Tentukan pernyataan yang BENAR!</div>
+      <div class="soal-text">Pernyataan manakah yang BENAR berdasarkan teks?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. Budi menemukan elang yang terluka dan merawatnya hingga sembuh</div>
+        <div class="cb-option wrong">☐ B. Elang itu langsung terbang pergi setelah dirawat dan tidak kembali</div>
+        <div class="cb-option correct">☑ C. Setelah kejadian kebakaran, Budi mulai menjaga hutan dan melindungi binatang</div>
+        <div class="cb-option wrong">☐ D. Kebakaran terjadi di desa Budi, bukan di hutan</div>
+        <div class="cb-option correct">☑ E. Berkat peringatan elang, seluruh warga desa selamat</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, C, E</strong> — ketiga pernyataan tersebut sesuai dengan isi teks naratif.</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 2</div>
+      <div class="stimulus">🖼️ [GAMBAR IKLAN] SALE! Up to 70% OFF — All electronic items. Valid: 1–7 December 2024. Terms and conditions apply. Visit our store at Mall XYZ, Ground Floor.</div>
+      <div class="soal-text">Pernyataan manakah yang BENAR berdasarkan iklan di atas?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. Diskon berlaku hingga 70%</div>
+        <div class="cb-option correct">☑ B. Promo hanya berlangsung selama 7 hari</div>
+        <div class="cb-option wrong">☐ C. Diskon berlaku untuk semua kategori produk</div>
+        <div class="cb-option correct">☑ D. Toko berlokasi di Mall XYZ lantai dasar</div>
+        <div class="cb-option wrong">☐ E. Tidak ada syarat dan ketentuan yang berlaku</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, B, D</strong> — C salah (hanya produk elektronik), E salah (ada terms and conditions).</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 3</div>
+      <div class="soal-text">Manakah kalimat yang menggunakan <strong>Conditional Type 1</strong> dengan benar?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. If she studies hard, she will pass the exam.</div>
+        <div class="cb-option wrong">☐ B. If he had wings, he would fly to Bali.</div>
+        <div class="cb-option correct">☑ C. If it is sunny, we will have a picnic.</div>
+        <div class="cb-option wrong">☐ D. If I were rich, I would travel the world.</div>
+        <div class="cb-option correct">☑ E. If you water the plants daily, they will grow well.</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, C, E</strong> — menggunakan If + Simple Present + will + V1 (Type 1). B dan D adalah Type 2.</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 4</div>
+      <div class="soal-text">Manakah kalimat <strong>Passive Voice</strong> yang benar?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. The cake was eaten by the children.</div>
+        <div class="cb-option wrong">☐ B. The letter is wrote by my sister.</div>
+        <div class="cb-option correct">☑ C. English is spoken by millions of people worldwide.</div>
+        <div class="cb-option correct">☑ D. The homework will be submitted by the students tomorrow.</div>
+        <div class="cb-option wrong">☐ E. The book are read by Dani every night.</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, C, D</strong> — B salah (seharusnya "written"), E salah (seharusnya "is read").</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 5</div>
+      <div class="soal-text">Manakah pernyataan yang BENAR tentang <strong>Reported Speech</strong>?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. Kata "today" berubah menjadi "that day" dalam reported speech</div>
+        <div class="cb-option correct">☑ B. Simple Present berubah menjadi Simple Past dalam reported speech</div>
+        <div class="cb-option wrong">☐ C. Kata ganti "I" tetap tidak berubah dalam reported speech</div>
+        <div class="cb-option correct">☑ D. Kalimat perintah (imperative) diubah menggunakan told + to + V1</div>
+        <div class="cb-option wrong">☐ E. Kata "yesterday" berubah menjadi "tomorrow" dalam reported speech</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, B, D</strong> — C salah ("I" berubah sesuai konteks), E salah ("yesterday" → "the day before").</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 6</div>
+      <div class="soal-text">Berdasarkan teks Report tentang Komodo dragon (soal PG 8–9), pernyataan manakah yang BENAR?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. Komodo dragon adalah kadal terbesar yang masih hidup di dunia</div>
+        <div class="cb-option wrong">☐ B. Komodo dragon hanya ditemukan di Pulau Komodo saja</div>
+        <div class="cb-option correct">☑ C. Berat Komodo dragon dewasa bisa mencapai 70 kg</div>
+        <div class="cb-option correct">☑ D. Status konservasi Komodo dragon adalah "Vulnerable" menurut IUCN</div>
+        <div class="cb-option wrong">☐ E. Komodo dragon adalah hewan herbivora</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, C, D</strong> — B salah (juga di Rinca &amp; Flores), E salah (karnivora).</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 7</div>
+      <div class="soal-text">Manakah ekspresi yang termasuk <strong>expressing wish</strong> yang benar?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. I wish I could speak Japanese fluently.</div>
+        <div class="cb-option wrong">☐ B. I hope I can speak Japanese fluently.</div>
+        <div class="cb-option correct">☑ C. I wish I were a professional footballer.</div>
+        <div class="cb-option correct">☑ D. I wish it weren't raining right now.</div>
+        <div class="cb-option wrong">☐ E. I hope she will come to the party.</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, C, D</strong> — "I wish" + past tense/were untuk harapan yang bertentangan dengan kenyataan. B dan E adalah "hope".</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 8</div>
+      <div class="soal-text">Berdasarkan teks Discussion tentang smartphone (soal PG 24–25), pernyataan manakah yang BENAR?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. Smartphone dapat menjadi alat pembelajaran yang berguna</div>
+        <div class="cb-option correct">☑ B. Media sosial dapat menimbulkan masalah cyberbullying di sekolah</div>
+        <div class="cb-option wrong">☐ C. Teks tersebut hanya menampilkan argumen yang mendukung penggunaan smartphone</div>
+        <div class="cb-option correct">☑ D. Siswa dapat menggunakan smartphone untuk berkomunikasi dengan orang tua dalam keadaan darurat</div>
+        <div class="cb-option wrong">☐ E. Semua siswa setuju bahwa smartphone tidak boleh dibawa ke sekolah</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, B, D</strong> — teks menyajikan dua sisi argumen, bukan hanya pro atau kontra.</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 9</div>
+      <div class="soal-text">Manakah kalimat yang merupakan contoh <strong>Simple Past Passive</strong>?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. The report was submitted by the team last night.</div>
+        <div class="cb-option wrong">☐ B. The song is sung by the choir every morning.</div>
+        <div class="cb-option correct">☑ C. The bridge was built by the government in 2010.</div>
+        <div class="cb-option wrong">☐ D. The food will be prepared by the chef soon.</div>
+        <div class="cb-option correct">☑ E. The email was sent to all employees yesterday.</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, C, E</strong> — menggunakan was/were + V3 (Simple Past Passive). B = Present, D = Future.</div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">PGK Soal 10</div>
+      <div class="soal-text">Manakah pernyataan yang BENAR tentang struktur <strong>Procedure Text</strong>?</div>
+      <div class="checkboxes">
+        <div class="cb-option correct">☑ A. Procedure text diawali dengan tujuan (goal/aim)</div>
+        <div class="cb-option correct">☑ B. Bahan atau alat yang dibutuhkan disebutkan dalam bagian "materials"</div>
+        <div class="cb-option wrong">☐ C. Procedure text menggunakan kata kerja lampau (past tense)</div>
+        <div class="cb-option correct">☑ D. Langkah-langkah ditulis secara berurutan menggunakan sequencers seperti "first", "then", "finally"</div>
+        <div class="cb-option wrong">☐ E. Procedure text selalu memiliki orientation dan complication seperti narrative text</div>
+      </div>
+      <div class="kunci-box" style="display:block;">✅ <strong>Jawaban Benar: A, B, D</strong> — C salah (procedure text menggunakan imperative/present tense), E salah (struktur itu milik narrative).</div>
+    </div>
+  </div>
+
+  <!-- ============================== ESAI ============================== -->
+  <div id="sec-esai" class="section">
+    <div class="section-title">✍️ Soal Esai <span class="badge">5 Soal — Total 60 poin</span></div>
+
+    <div class="soal-card">
+      <div class="soal-num">Esai 1 — Skor: 15 poin</div>
+      <div class="stimulus">
+        📊 <strong>Stimulus Data:</strong> Berdasarkan survei tahun 2023, sebanyak 78% siswa SMP di Indonesia menggunakan media sosial lebih dari 4 jam sehari. Penelitian menunjukkan hal ini berdampak pada konsentrasi belajar dan kesehatan mental remaja.
+      </div>
+      <div class="soal-text">
+        <strong>Tugas:</strong> Tulislah sebuah teks <strong>Analytical Exposition</strong> (minimal 3 paragraf) tentang dampak negatif penggunaan media sosial berlebihan bagi pelajar. Gunakan struktur:<br>
+        &rarr; <em>Thesis</em> (pernyataan pendapat) — <em>Arguments</em> (min. 2 argumen dengan bukti) — <em>Reiteration</em> (penegasan kembali)
+      </div>
+      <div class="essay-box">
+        <strong>Pedoman Penilaian:</strong><br>
+        &bull; Struktur teks lengkap (Thesis–Arguments–Reiteration): 3 poin<br>
+        &bull; Isi argumen relevan dan logis (min. 2 argumen): 5 poin<br>
+        &bull; Penggunaan bahasa (grammar, vocabulary): 4 poin<br>
+        &bull; Koherensi dan kohesi paragraf: 3 poin<br>
+        <strong>Total: 15 poin</strong>
+      </div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Esai 2 — Skor: 15 poin</div>
+      <div class="stimulus">
+        🖼️ <strong>Stimulus Gambar:</strong> [Gambar menampilkan seorang anak desa yang berjalan jauh ke sekolah melewati jembatan kayu rusak, dengan tas sekolah di punggungnya dan senyum semangat di wajahnya.]
+      </div>
+      <div class="soal-text">
+        <strong>Tugas:</strong> Berdasarkan gambar stimulus di atas, tulislah sebuah <strong>Narrative Text</strong> (minimal 150 kata) dengan struktur:<br>
+        &rarr; <em>Orientation</em> (pengenalan tokoh &amp; latar) — <em>Complication</em> (konflik/masalah) — <em>Resolution</em> (penyelesaian)<br>
+        Cerita harus memiliki <strong>moral value</strong> yang jelas.
+      </div>
+      <div class="essay-box">
+        <strong>Pedoman Penilaian:</strong><br>
+        &bull; Struktur narrative lengkap: 3 poin<br>
+        &bull; Kekreatifan ide dan relevansi dengan gambar: 4 poin<br>
+        &bull; Penggunaan past tense yang konsisten: 3 poin<br>
+        &bull; Grammar dan kosakata: 3 poin<br>
+        &bull; Pesan moral yang jelas: 2 poin<br>
+        <strong>Total: 15 poin</strong>
+      </div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Esai 3 — Skor: 10 poin</div>
+      <div class="soal-text">
+        <strong>Tugas Grammar:</strong> Kerjakan soal-soal berikut dengan benar!<br><br>
+        <strong>A. Ubah kalimat aktif berikut menjadi kalimat pasif:</strong><br>
+        1. The teacher explains the lesson every day.<br>
+        2. They built the new bridge last year.<br><br>
+        <strong>B. Ubah kalimat langsung berikut menjadi kalimat tidak langsung (Reported Speech):</strong><br>
+        3. Andi said, "I am reading a novel."<br>
+        4. The teacher told us, "Submit your homework tomorrow."
+      </div>
+      <div class="essay-box">
+        <strong>Kunci Jawaban:</strong><br>
+        1. The lesson is explained by the teacher every day. <em>(2,5 poin)</em><br>
+        2. The new bridge was built (by them) last year. <em>(2,5 poin)</em><br>
+        3. Andi said that he was reading a novel. <em>(2,5 poin)</em><br>
+        4. The teacher told us to submit our homework the next day. <em>(2,5 poin)</em><br>
+        <strong>Total: 10 poin</strong>
+      </div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Esai 4 — Skor: 10 poin</div>
+      <div class="stimulus">
+        <strong>Teks Bacaan — Report Text:</strong><br><br>
+        Coral reefs are one of the most diverse ecosystems on Earth. They are found in warm, shallow ocean waters and provide habitat for thousands of marine species. However, coral reefs are under serious threat due to climate change, which causes ocean temperatures to rise. This phenomenon, known as "coral bleaching," causes corals to lose their color and eventually die. Pollution from human activities also contributes to reef degradation. Scientists estimate that more than 50% of the world's coral reefs have been lost in the past 30 years. Efforts to protect coral reefs include creating marine protected areas and reducing carbon emissions globally.
+      </div>
+      <div class="soal-text">
+        Jawablah pertanyaan-pertanyaan berikut berdasarkan teks di atas!<br><br>
+        1. What makes coral reefs important for marine life?<br>
+        2. What causes coral bleaching?<br>
+        3. How much of the world's coral reefs have been lost in 30 years?<br>
+        4. Mention TWO efforts to protect coral reefs according to the text!
+      </div>
+      <div class="essay-box">
+        <strong>Kunci Jawaban:</strong><br>
+        1. They provide habitat for thousands of marine species. <em>(2,5 poin)</em><br>
+        2. Climate change / rising ocean temperatures. <em>(2,5 poin)</em><br>
+        3. More than 50% have been lost. <em>(2,5 poin)</em><br>
+        4. Creating marine protected areas AND reducing carbon emissions globally. <em>(2,5 poin)</em><br>
+        <strong>Total: 10 poin</strong>
+      </div>
+    </div>
+
+    <div class="soal-card">
+      <div class="soal-num">Esai 5 — Skor: 10 poin</div>
+      <div class="stimulus">
+        💬 <strong>Stimulus Situasi:</strong> Kamu dan temanmu sedang berdiskusi tentang rencana liburan sekolah. Kamu ingin pergi ke Yogyakarta, tetapi temanmu lebih suka Bali. Gunakan ekspresi pendapat, persetujuan/ketidaksetujuan, dan harapan dalam percakapanmu.
+      </div>
+      <div class="soal-text">
+        <strong>Tugas:</strong> Tulislah sebuah <strong>dialog</strong> (minimal 8 percakapan/turns) antara kamu dan temanmu. Gunakan minimal 3 jenis ekspresi berikut:<br>
+        &bull; <em>Expressing opinion:</em> "I think...", "In my opinion...", "I believe..."<br>
+        &bull; <em>Agreement/Disagreement:</em> "I agree/disagree because...", "That's a good point but..."<br>
+        &bull; <em>Expressing hope/wish:</em> "I hope...", "I wish we could..."
+      </div>
+      <div class="essay-box">
+        <strong>Pedoman Penilaian:</strong><br>
+        &bull; Penggunaan minimal 3 ekspresi yang diminta dengan benar: 3 poin<br>
+        &bull; Kesesuaian dialog dengan situasi yang diberikan: 3 poin<br>
+        &bull; Grammar dan kosakata yang tepat: 2 poin<br>
+        &bull; Kelancaran dan koherensi dialog: 2 poin<br>
+        <strong>Total: 10 poin</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== KUNCI JAWABAN ============================== -->
+  <div id="sec-kunci" class="section">
+    <div class="section-title">🔑 Kunci Jawaban &amp; Pedoman Penilaian Lengkap</div>
+
+    <div class="two-col">
+      <!-- PG -->
+      <div class="soal-card">
+        <div class="mini-section-title">Pilihan Ganda (PG) — 25 Soal</div>
+        <table class="kunci-mini-table">
+          <thead>
+            <tr><th>No</th><th>Jawaban</th><th>Topik</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="ans">B</td><td class="topic">Advertisement</td></tr>
+            <tr><td>2</td><td class="ans">C</td><td class="topic">Advertisement</td></tr>
+            <tr><td>3</td><td class="ans">B</td><td class="topic">Announcement</td></tr>
+            <tr><td>4</td><td class="ans">C</td><td class="topic">Announcement</td></tr>
+            <tr><td>5</td><td class="ans">B</td><td class="topic">Narrative</td></tr>
+            <tr><td>6</td><td class="ans">C</td><td class="topic">Narrative</td></tr>
+            <tr><td>7</td><td class="ans">A</td><td class="topic">Narrative</td></tr>
+            <tr><td>8</td><td class="ans">C</td><td class="topic">Report</td></tr>
+            <tr><td>9</td><td class="ans">B</td><td class="topic">Report</td></tr>
+            <tr><td>10</td><td class="ans">C</td><td class="topic">Procedure</td></tr>
+            <tr><td>11</td><td class="ans">D</td><td class="topic">Procedure</td></tr>
+            <tr><td>12</td><td class="ans">A</td><td class="topic">Conditional 1</td></tr>
+            <tr><td>13</td><td class="ans">B</td><td class="topic">Conditional 2</td></tr>
+            <tr><td>14</td><td class="ans">B</td><td class="topic">Conditional</td></tr>
+            <tr><td>15</td><td class="ans">B</td><td class="topic">Passive Voice</td></tr>
+            <tr><td>16</td><td class="ans">B</td><td class="topic">Passive Voice</td></tr>
+            <tr><td>17</td><td class="ans">B</td><td class="topic">Reported Speech</td></tr>
+            <tr><td>18</td><td class="ans">A</td><td class="topic">Reported Speech</td></tr>
+            <tr><td>19</td><td class="ans">B</td><td class="topic">Wish</td></tr>
+            <tr><td>20</td><td class="ans">B</td><td class="topic">Wish</td></tr>
+            <tr><td>21</td><td class="ans">B</td><td class="topic">Vocabulary</td></tr>
+            <tr><td>22</td><td class="ans">C</td><td class="topic">Vocabulary</td></tr>
+            <tr><td>23</td><td class="ans">B</td><td class="topic">Vocabulary</td></tr>
+            <tr><td>24</td><td class="ans">C</td><td class="topic">Discussion</td></tr>
+            <tr><td>25</td><td class="ans">C</td><td class="topic">Discussion</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <!-- PGK -->
+        <div class="soal-card" style="margin-bottom:1rem">
+          <div class="mini-section-title">PG Kompleks — 10 Soal</div>
+          <table class="kunci-mini-table">
+            <thead>
+              <tr><th>No</th><th>Jawaban Benar (semua)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="ans" style="text-align:left; padding-left:12px">A, C, E</td></tr>
+              <tr><td>2</td><td class="ans" style="text-align:left; padding-left:12px">A, B, D</td></tr>
+              <tr><td>3</td><td class="ans" style="text-align:left; padding-left:12px">A, C, E</td></tr>
+              <tr><td>4</td><td class="ans" style="text-align:left; padding-left:12px">A, C, D</td></tr>
+              <tr><td>5</td><td class="ans" style="text-align:left; padding-left:12px">A, B, D</td></tr>
+              <tr><td>6</td><td class="ans" style="text-align:left; padding-left:12px">A, C, D</td></tr>
+              <tr><td>7</td><td class="ans" style="text-align:left; padding-left:12px">A, C, D</td></tr>
+              <tr><td>8</td><td class="ans" style="text-align:left; padding-left:12px">A, B, D</td></tr>
+              <tr><td>9</td><td class="ans" style="text-align:left; padding-left:12px">A, C, E</td></tr>
+              <tr><td>10</td><td class="ans" style="text-align:left; padding-left:12px">A, B, D</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ESAI -->
+        <div class="soal-card">
+          <div class="mini-section-title">Esai — 5 Soal</div>
+          <table class="kunci-mini-table">
+            <thead>
+              <tr><th>No</th><th>Jenis Tugas</th><th>Skor</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="topic">Analytical Exposition</td><td class="ans">15</td></tr>
+              <tr><td>2</td><td class="topic">Narrative Text</td><td class="ans">15</td></tr>
+              <tr><td>3</td><td class="topic">Grammar (Passive &amp; Reported)</td><td class="ans">10</td></tr>
+              <tr><td>4</td><td class="topic">Reading (Report Text)</td><td class="ans">10</td></tr>
+              <tr><td>5</td><td class="topic">Dialog / Expressing Opinion</td><td class="ans">10</td></tr>
+            </tbody>
+          </table>
+          <div class="total-banner" style="margin-top:10px;">Total Esai: 60 poin</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REKAP -->
+    <div class="score-area">
+      <h3>📊 Rekapitulasi Penilaian</h3>
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="label">PG<br>25 soal × 1 poin</div>
+          <div class="val">25</div>
+        </div>
+        <div class="score-card">
+          <div class="label">PG Kompleks<br>10 soal × 2 poin</div>
+          <div class="val">20</div>
+        </div>
+        <div class="score-card">
+          <div class="label">Esai<br>5 soal</div>
+          <div class="val">60</div>
+        </div>
+        <div class="score-card total">
+          <div class="label">TOTAL SKOR</div>
+          <div class="val">100</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KONVERSI NILAI -->
+    <div class="soal-card">
+      <div class="mini-section-title">Konversi Nilai (Skala 100)</div>
+      <table class="kunci-mini-table" style="font-size:13px">
+        <thead>
+          <tr><th>Rentang Skor</th><th>Nilai Huruf</th><th>Predikat</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>90 – 100</td><td class="ans">A</td><td style="color:#1b5e20; font-weight:600">Sangat Baik</td></tr>
+          <tr><td>75 – 89</td><td class="ans">B</td><td style="color:#1a3a5c; font-weight:600">Baik</td></tr>
+          <tr><td>60 – 74</td><td class="ans">C</td><td style="color:#7a3f00; font-weight:600">Cukup</td></tr>
+          <tr><td>40 – 59</td><td class="ans">D</td><td style="color:#7b1225; font-weight:600">Perlu Bimbingan</td></tr>
+          <tr><td>&lt; 40</td><td class="ans">E</td><td style="color:#b71c1c; font-weight:600">Remedial</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Latihan Sumatif Bahasa Inggris Kelas 9 SMP &bull; Kurikulum Merdeka &bull; Dibuat dengan Claude AI
+  </div>
+
+</div><!-- end page-wrapper -->
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('sec-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggle(id, btn) {
+    var box = document.getElementById(id);
+    if (box.classList.contains('visible')) {
+      box.classList.remove('visible');
+      btn.textContent = 'Lihat Kunci';
+    } else {
+      box.classList.add('visible');
+      btn.textContent = 'Sembunyikan';
+    }
+  }
+</script>
+</body>
+</html>
